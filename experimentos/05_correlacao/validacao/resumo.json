@@ -1,0 +1,82 @@
+{
+  "vif": [
+    {
+      "feature": "receita_mensal",
+      "vif": 13.249390310911222
+    },
+    {
+      "feature": "despesas_fixas_mensais",
+      "vif": 6.390278374453032
+    },
+    {
+      "feature": "saldo_medio",
+      "vif": 3.881432830703806
+    },
+    {
+      "feature": "divida_atual",
+      "vif": 2.678001932720066
+    },
+    {
+      "feature": "valor_solicitado",
+      "vif": 2.6089659113521675
+    },
+    {
+      "feature": "relacionamento_meses",
+      "vif": 1.8864652761904568
+    },
+    {
+      "feature": "tempo_atividade_meses",
+      "vif": 1.884402681697312
+    },
+    {
+      "feature": "comprometimento_receita",
+      "vif": 1.7672405581970287
+    },
+    {
+      "feature": "margem_liquida",
+      "vif": 1.685613630299173
+    },
+    {
+      "feature": "consultas_credito_6m",
+      "vif": 1.2840677595190908
+    },
+    {
+      "feature": "ticket_medio",
+      "vif": 1.1748059853513972
+    },
+    {
+      "feature": "percentual_vendas_cartao",
+      "vif": 1.1435577548375144
+    },
+    {
+      "feature": "variacao_receita_3m",
+      "vif": 1.1420494130244738
+    },
+    {
+      "feature": "atrasos_12m",
+      "vif": 1.1238731178690775
+    },
+    {
+      "feature": "taxa_chargeback_90d",
+      "vif": 1.022650839957229
+    },
+    {
+      "feature": "volatilidade_receita_6m",
+      "vif": 1.0044444258219027
+    },
+    {
+      "feature": "prazo_meses",
+      "vif": 1.001077772649431
+    }
+  ],
+  "ic95_wilson": {
+    "fidelidade_top_maior_que_aleatorio": [
+      0.8070530553885829,
+      0.8871165031144899
+    ],
+    "estabilidade_linhas_top1_estavel": [
+      0.9279886293504478,
+      0.9747576979047219
+    ]
+  }
+}

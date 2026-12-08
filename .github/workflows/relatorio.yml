@@ -1,0 +1,34 @@
+# Gera relatorio/relatorio.pdf a partir de relatorio/relatorio.qmd (Quarto + Typst) a cada alteração,
+# e roda os testes rápidos da solução. O PDF fica disponível como artefato do build.
+name: relatorio
+
+on:
+  push:
+    branches: [main]
+    paths: ["relatorio/**", "experimentos/**", "src/**", "tests/**", "solucao/**",
+            ".github/workflows/relatorio.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Ambiente próprio da solução (solucao/uv.lock)
+        run: uv sync --frozen --project solucao
+      - name: Testes rápidos da solução
+        run: uv run --frozen --project solucao python -m pytest tests -v
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Renderiza o relatório
+        env:
+          QUARTO_PYTHON: ${{ github.workspace }}/solucao/.venv/bin/python
+        run: quarto render relatorio/relatorio.qmd --to typst
+      - name: Publica o PDF como artefato do build
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-pdf
+          path: relatorio/relatorio.pdf

@@ -1,0 +1,152 @@
+[
+  {
+    "caso": "baixo",
+    "solicitacao_id": "S0006703",
+    "probabilidade": 0.0659436302121965,
+    "escore_log_odds": -2.650736500107805,
+    "base_log_odds": -1.369575868675985,
+    "base_probabilidade": 0.20268837987024302,
+    "fatores_top": [
+      {
+        "feature": "comprometimento_receita",
+        "valor": 0.03233,
+        "contribuicao_log_odds": -0.4187627148147228,
+        "direcao": "reduz o risco"
+      },
+      {
+        "feature": "saldo_medio",
+        "valor": 21332.29,
+        "contribuicao_log_odds": -0.33516127046378846,
+        "direcao": "reduz o risco"
+      },
+      {
+        "feature": "atrasos_12m",
+        "valor": 0.0,
+        "contribuicao_log_odds": -0.2657745828741846,
+        "direcao": "reduz o risco"
+      },
+      {
+        "feature": "margem_liquida",
+        "valor": 0.4454,
+        "contribuicao_log_odds": -0.2405303385730209,
+        "direcao": "reduz o risco"
+      },
+      {
+        "feature": "divida_atual",
+        "valor": 8527.34,
+        "contribuicao_log_odds": -0.12675774293202846,
+        "direcao": "reduz o risco"
+      }
+    ],
+    "soma_demais_log_odds": 0.10582601822592287,
+    "probabilidade_acumulada_top": [
+      0.20268837987024302,
+      0.1432765388108545,
+      0.10683365381315346,
+      0.08399423930536756,
+      0.06724469459572757,
+      0.05971709200146467
+    ],
+    "texto": "O modelo estima 6.6% de chance de inadimplência em 90 dias para S0006703. A base do modelo (solicitação média do treino) é 20.3%. Principais fatores: comprometimento_receita = 0.03233 reduz o risco; saldo_medio = 2.133e+04 reduz o risco; atrasos_12m = 0 reduz o risco. As demais 14 features somam +0.11 em log-odds."
+  },
+  {
+    "caso": "intermediario",
+    "solicitacao_id": "S0011713",
+    "probabilidade": 0.18633801644962836,
+    "escore_log_odds": -1.4739827089627238,
+    "base_log_odds": -1.369575868675985,
+    "base_probabilidade": 0.20268837987024302,
+    "fatores_top": [
+      {
+        "feature": "atrasos_12m",
+        "valor": 0.0,
+        "contribuicao_log_odds": -0.30676616847114385,
+        "direcao": "reduz o risco"
+      },
+      {
+        "feature": "variacao_receita_3m",
+        "valor": -0.10847,
+        "contribuicao_log_odds": 0.2358401769445928,
+        "direcao": "aumenta o risco"
+      },
+      {
+        "feature": "volatilidade_receita_6m",
+        "valor": 0.30542,
+        "contribuicao_log_odds": 0.1422212811254403,
+        "direcao": "aumenta o risco"
+      },
+      {
+        "feature": "saldo_medio",
+        "valor": 11693.58,
+        "contribuicao_log_odds": -0.07129515879526167,
+        "direcao": "reduz o risco"
+      },
+      {
+        "feature": "divida_atual",
+        "valor": 22145.3,
+        "contribuicao_log_odds": 0.0575012572068142,
+        "direcao": "aumenta o risco"
+      }
+    ],
+    "soma_demais_log_odds": -0.16190822829718066,
+    "probabilidade_acumulada_top": [
+      0.20268837987024302,
+      0.15758045124782724,
+      0.19146764466472727,
+      0.21445453490140565,
+      0.20268840100886873,
+      0.21213991548839994
+    ],
+    "texto": "O modelo estima 18.6% de chance de inadimplência em 90 dias para S0011713. A base do modelo (solicitação média do treino) é 20.3%. Principais fatores: atrasos_12m = 0 reduz o risco; variacao_receita_3m = -0.1085 aumenta o risco; volatilidade_receita_6m = 0.3054 aumenta o risco. As demais 14 features somam -0.16 em log-odds."
+  },
+  {
+    "caso": "alto",
+    "solicitacao_id": "S0000426",
+    "probabilidade": 0.524551769588058,
+    "escore_log_odds": 0.09828612365131076,
+    "base_log_odds": -1.369575868675985,
+    "base_probabilidade": 0.20268837987024302,
+    "fatores_top": [
+      {
+        "feature": "comprometimento_receita",
+        "valor": 0.22515,
+        "contribuicao_log_odds": 0.7512287028197863,
+        "direcao": "aumenta o risco"
+      },
+      {
+        "feature": "atrasos_12m",
+        "valor": 1.0,
+        "contribuicao_log_odds": 0.38249487567059903,
+        "direcao": "aumenta o risco"
+      },
+      {
+        "feature": "volatilidade_receita_6m",
+        "valor": 0.05554,
+        "contribuicao_log_odds": -0.27462300321705185,
+        "direcao": "reduz o risco"
+      },
+      {
+        "feature": "divida_atual",
+        "valor": 54951.9,
+        "contribuicao_log_odds": 0.24901830703945196,
+        "direcao": "aumenta o risco"
+      },
+      {
+        "feature": "margem_liquida",
+        "valor": 0.10808,
+        "contribuicao_log_odds": 0.23599059624108984,
+        "direcao": "aumenta o risco"
+      }
+    ],
+    "soma_demais_log_odds": 0.12375251377341988,
+    "probabilidade_acumulada_top": [
+      0.20268837987024302,
+      0.35015745601878623,
+      0.4413087403694632,
+      0.37508211227387067,
+      0.4350055824665215,
+      0.49363374652834474
+    ],
+    "texto": "O modelo estima 52.5% de chance de inadimplência em 90 dias para S0000426. A base do modelo (solicitação média do treino) é 20.3%. Principais fatores: comprometimento_receita = 0.2251 aumenta o risco; atrasos_12m = 1 aumenta o risco; volatilidade_receita_6m = 0.05554 reduz o risco. As demais 14 features somam +0.12 em log-odds."
+  }
+]

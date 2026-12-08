@@ -1,0 +1,289 @@
+{
+  "split": "validacao",
+  "parametros": {
+    "SEMENTE": 20261117,
+    "THREADS": 2,
+    "QUANTIS_CASOS": {
+      "baixo": 0.1,
+      "intermediario": 0.5,
+      "alto": 0.9
+    },
+    "K_REMOCAO": 3,
+    "N_REFERENCIA": 200,
+    "N_ALEATORIOS": 20,
+    "N_AMOSTRA": 300,
+    "EPS_PERTURBACAO": 0.02,
+    "N_PERTURBACOES": 30,
+    "TOP_ESTAB": 3,
+    "REPETICOES_TEMPO": 3,
+    "DOMINIOS": {
+      "receita_mensal": [
+        2000,
+        300000
+      ],
+      "variacao_receita_3m": [
+        -0.65,
+        0.65
+      ],
+      "volatilidade_receita_6m": [
+        0.025,
+        0.65
+      ],
+      "margem_liquida": [
+        -0.15,
+        0.5
+      ],
+      "saldo_medio": [
+        0.01,
+        null
+      ],
+      "despesas_fixas_mensais": [
+        0.0,
+        null
+      ],
+      "divida_atual": [
+        0.0,
+        null
+      ],
+      "comprometimento_receita": [
+        0.001,
+        0.9
+      ],
+      "percentual_vendas_cartao": [
+        0.03,
+        0.99
+      ],
+      "taxa_chargeback_90d": [
+        0.0,
+        0.2
+      ],
+      "valor_solicitado": [
+        0.0,
+        null
+      ],
+      "ticket_medio": [
+        10,
+        2500
+      ]
+    }
+  },
+  "erro_aditividade_max": 6.217248937900877e-15,
+  "repeticao_identica": true,
+  "casos": {
+    "baixo": {
+      "id": "S0006703",
+      "p": 0.0659436302121965
+    },
+    "intermediario": {
+      "id": "S0011713",
+      "p": 0.18633801644962836
+    },
+    "alto": {
+      "id": "S0000426",
+      "p": 0.524551769588058
+    }
+  },
+  "fidelidade": {
+    "linhas": 303,
+    "frac_top_maior_que_aleatorio": 0.8514851485148515,
+    "mediana_abs_efeito_top": 0.6285485147807556,
+    "mediana_abs_efeito_aleatorio": 0.2748762773753044,
+    "correlacao_soma_phi_vs_efeito": 0.9936150363945343,
+    "mediana_abs_erro_soma_phi_vs_efeito": 0.09431673029581744,
+    "mesmo_sinal": 0.9900990099009901,
+    "segundos": 100.19589450000785
+  },
+  "estabilidade": {
+    "linhas": 303,
+    "comparacoes": 9090,
+    "spearman_mediano": 0.9947368421052631,
+    "spearman_p05": 0.9631578947368421,
+    "jaccard_top3_medio": 0.9721672167216722,
+    "top1_igual": 0.9773377337733773,
+    "l1_delta_phi_mediano": 0.04024081120801719,
+    "abs_delta_escore_mediano": 0.017178047804396024,
+    "corr_l1_delta_phi_vs_delta_escore": 0.7818607191974971,
+    "linhas_top1_instavel": 13,
+    "casos": {
+      "baixo": {
+        "spearman": 0.9964912280701754,
+        "jaccard": 1.0,
+        "top1": 1.0,
+        "l1": 0.030182483101529923,
+        "dscore": 0.02104764519213309
+      },
+      "intermediario": {
+        "spearman": 0.9271929824561402,
+        "jaccard": 1.0,
+        "top1": 1.0,
+        "l1": 0.1018034317413343,
+        "dscore": 0.038389265815197415
+      },
+      "alto": {
+        "spearman": 0.9947368421052631,
+        "jaccard": 1.0,
+        "top1": 1.0,
+        "l1": 0.046947637632336905,
+        "dscore": 0.015933024264072185
+      }
+    },
+    "segundos": 91.66164459986612
+  },
+  "tempos": {
+    "repeticoes": 3,
+    "threads": 2,
+    "por_tipo": {
+      "Regular": {
+        "preparacao_s": [
+          0.02404380007646978,
+          0.01584880007430911,
+          0.024923300137743354
+        ],
+        "explicacao_por_caso_s": [
+          0.01033560000360012,
+          0.009250800125300884,
+          0.009180499939247966,
+          0.009096299996599555,
+          0.009177699917927384,
+          0.008749900152906775,
+          0.011472000041976571,
+          0.008798600174486637,
+          0.009135599946603179
+        ],
+        "preparacao_mediana_ms": 24.04380007646978,
+        "explicacao_por_caso_mediana_ms": 9.177699917927384,
+        "lote_completo_s": [
+          0.514196400064975,
+          0.4214669999200851,
+          0.4505580998957157
+        ],
+        "lote_mediana_s": 0.4505580998957157,
+        "linhas_lote": 2700
+      },
+      "Approximate": {
+        "preparacao_s": [
+          0.012161999940872192,
+          0.010692300042137504,
+          0.01078739995136857
+        ],
+        "explicacao_por_caso_s": [
+          0.004143400117754936,
+          0.004218599991872907,
+          0.0038986001163721085,
+          0.0036084000021219254,
+          0.0035496000200510025,
+          0.0043623000383377075,
+          0.003639400005340576,
+          0.003586699953302741,
+          0.003601500065997243
+        ],
+        "preparacao_mediana_ms": 10.78739995136857,
+        "explicacao_por_caso_mediana_ms": 3.639400005340576,
+        "lote_completo_s": [
+          0.1665223001036793,
+          0.16602749982848763,
+          0.16674279980361462
+        ],
+        "lote_mediana_s": 0.1665223001036793,
+        "linhas_lote": 2700
+      }
+    },
+    "approximate_vs_regular": {
+      "max_abs_diff": 0.5399926264320511,
+      "spearman_mediano": 0.9087719298245613,
+      "top1_igual": 0.8448148148148148
+    },
+    "ambiente": {
+      "python": "3.12.10",
+      "plataforma": "Windows-11-10.0.26200-SP0",
+      "processador": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+      "cpus_logicas": 12,
+      "memoria_gb": 15.7,
+      "catboost": "1.2.8",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3"
+    }
+  },
+  "correlacao": {
+    "vif": [
+      {
+        "feature": "receita_mensal",
+        "vif": 13.249390310911222
+      },
+      {
+        "feature": "despesas_fixas_mensais",
+        "vif": 6.390278374453032
+      },
+      {
+        "feature": "saldo_medio",
+        "vif": 3.881432830703806
+      },
+      {
+        "feature": "divida_atual",
+        "vif": 2.678001932720066
+      },
+      {
+        "feature": "valor_solicitado",
+        "vif": 2.6089659113521675
+      },
+      {
+        "feature": "relacionamento_meses",
+        "vif": 1.8864652761904568
+      },
+      {
+        "feature": "tempo_atividade_meses",
+        "vif": 1.884402681697312
+      },
+      {
+        "feature": "comprometimento_receita",
+        "vif": 1.7672405581970287
+      },
+      {
+        "feature": "margem_liquida",
+        "vif": 1.685613630299173
+      },
+      {
+        "feature": "consultas_credito_6m",
+        "vif": 1.2840677595190908
+      },
+      {
+        "feature": "ticket_medio",
+        "vif": 1.1748059853513972
+      },
+      {
+        "feature": "percentual_vendas_cartao",
+        "vif": 1.1435577548375144
+      },
+      {
+        "feature": "variacao_receita_3m",
+        "vif": 1.1420494130244738
+      },
+      {
+        "feature": "atrasos_12m",
+        "vif": 1.1238731178690775
+      },
+      {
+        "feature": "taxa_chargeback_90d",
+        "vif": 1.022650839957229
+      },
+      {
+        "feature": "volatilidade_receita_6m",
+        "vif": 1.0044444258219027
+      },
+      {
+        "feature": "prazo_meses",
+        "vif": 1.001077772649431
+      }
+    ],
+    "ic95_wilson": {
+      "fidelidade_top_maior_que_aleatorio": [
+        0.8070530553885829,
+        0.8871165031144899
+      ],
+      "estabilidade_linhas_top1_estavel": [
+        0.9279886293504478,
+        0.9747576979047219
+      ]
+    }
+  }
+}

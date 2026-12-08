@@ -1,0 +1,28 @@
+# Ambiente próprio da solução, separado do ambiente base do desafio (../pyproject.toml e ../uv.lock
+# ficam intactos, conforme o MANIFESTO.json). Repete as versões do ambiente base e acrescenta,
+# fixadas, as ferramentas usadas na análise, nos testes e no relatório.
+[project]
+name = "solucao-explicabilidade-credito"
+version = "1.0.0"
+description = "Ambiente da solução do Desafio 01 — explicabilidade de risco de crédito"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # mesmas versões do ambiente base
+    "catboost==1.2.8",
+    "matplotlib==3.10.3",
+    "numpy==2.2.6",
+    "pandas==2.2.3",
+    "psutil==7.0.0",
+    "scikit-learn==1.6.1",
+    "scipy==1.15.3",
+    # adicionais da solução
+    "statsmodels==0.15.0",   # VIF e IC de Wilson
+    "nbconvert==7.17.2",     # executa o notebook
+    "nbformat==5.11.1",
+    "ipykernel==7.4.0",
+    "pyyaml==6.0.4",         # necessário para o Quarto executar Python no relatório
+    "pytest==8.4.2",         # testes rápidos da solução
+]
+
+[tool.uv]
+package = false

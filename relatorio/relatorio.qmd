@@ -1,0 +1,141 @@
+---
+title: "Relatório: Explicabilidade de um Modelo de Risco de Crédito — Desafio 01 / CloudWalk × IMPA Tech"
+author: "Eliani Magalhães Beloni"
+date: "2026-12-08"
+lang: pt
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 1.8cm
+      y: 1.6cm
+    fontsize: 9.5pt
+    columns: 1
+execute:
+  echo: false
+  warning: false
+jupyter: python3
+---
+
+```{python}
+#| include: false
+import json
+from pathlib import Path
+from IPython.display import Markdown
+
+RAIZ = Path.cwd().parent if Path.cwd().name == "relatorio" else Path.cwd()
+EXP = RAIZ / "experimentos"
+r = json.loads((EXP / "resumo_teste.json").read_text(encoding="utf-8"))
+v = json.loads((EXP / "resumo_validacao.json").read_text(encoding="utf-8"))
+f, e, t, s = r["fidelidade"], r["estabilidade"], r["tempos"], r["correlacao"]
+import shutil
+# O Typst só lê arquivos dentro da pasta do relatório: copia a figura dos casos para cá.
+shutil.copy(EXP / "01_casos" / "teste" / "casos.png", RAIZ / "relatorio" / "casos.png")
+def pct(x): return f"{100*x:.1f}%".replace(".", ",")
+def num(x, d=2): return f"{x:.{d}f}".replace(".", ",")
+```
+
+# 1. Método e Escala
+
+Usei o **SHAP exato para árvores (TreeSHAP)**, calculado pelo próprio CatBoost (`get_feature_importance(type="ShapValues")`), na escala **log-odds**: $\log\frac{p}{1-p} = \phi_0 + \sum_{j=1}^{19}\phi_j(x)$. A forma é a mesma de um GLM com ligação logit, mas cada $\phi_j$ vale só para a solicitação $x$. A base $\phi_0$ corresponde a 20,3%, a previsão média do treino.
+
+**Por que esse método:**
+
+* **Exato e determinístico:** o erro máximo de aditividade é de `{python} f"{r['erro_aditividade_max']:.0e}"`.
+* **Barato:** cerca de `{python} num(t['por_tipo']['Regular']['explicacao_por_caso_mediana_ms'], 1)` ms por caso.
+* **Interpretável** para quem conhece regressão logística.
+
+Uma contribuição de +0,4 **não** é +0,4 ponto percentual: ela multiplica as chances por $e^{0,4}\approx 1,5$. Os parâmetros foram fixados e conferidos na validação, e o teste foi usado uma única vez. Semente: `20261117`.
+
+# 2. Três Casos
+
+**Critério:** a solicitação do teste com probabilidade prevista mais próxima dos quantis 10%, 50% e 90%. O rótulo não foi usado.
+
+![Contribuições SHAP (log-odds). Vermelho aumenta o risco; azul reduz.](casos.png){width=100%}
+
+* **Baixo, S0007173 (6,4%).** O pedido é alto, 147 mil (+1,02), mas a receita é de 154 mil por mês (−0,55), o comprometimento com dívidas é de 1% (−0,50), o saldo é alto (−0,40) e a receita está crescendo (−0,31). O pedido equivale a cerca de 1 mês de receita. Os sinais opostos de variáveis correlacionadas devem ser lidos juntos.
+* **Intermediário, S0016371 (18,0%).** A queda de 15% na receita (+0,37) é compensada por pouca dívida (−0,33), nenhum atraso (−0,31) e um pedido pequeno (−0,20).
+* **Alto, S0005455 (53,5%).** Um atraso em 12 meses (+0,41), queda de 14% na receita (+0,34) e uma empresa pequena com despesas fixas relevantes. A margem de 11,6% aparece aumentando o risco (+0,23): é a comparação com a média, não uma regra causal.
+
+```{python}
+#| include: false
+ic_f = s["ic95_wilson"]["fidelidade_top_maior_que_aleatorio"]
+ic_e = s["ic95_wilson"]["estabilidade_linhas_top1_estavel"]
+ap = t["approximate_vs_regular"]
+```
+
+# 3. Fidelidade
+
+```{python}
+#| output: asis
+print(f"""
+| Medida (teste; validação entre parênteses) | Resultado |
+|:---|:---|
+| Linhas em que remover o top-3 do SHAP muda o escore mais que remover 3 features aleatórias (303 linhas; referência = 200 linhas do treino) | **{pct(f['frac_top_maior_que_aleatorio'])}** (IC 95% Wilson: {pct(ic_f[0])} a {pct(ic_f[1])}) ({pct(v['fidelidade']['frac_top_maior_que_aleatorio'])}) |
+| Mudança mediana do escore: top-3 × aleatórias | {num(f['mediana_abs_efeito_top'])} × {num(f['mediana_abs_efeito_aleatorio'])} log-odds |
+| Correlação entre Σφ(top-3) e a mudança observada; mesmo sinal | **{num(f['correlacao_soma_phi_vs_efeito'], 3)}**; {pct(f['mesmo_sinal'])} |
+""")
+```
+
+**O que mede:** se o ranking e o sinal do SHAP concordam com a resposta do modelo quando trocamos features por valores do treino. **Não mede** utilidade para uma pessoa nem causalidade.
+
+* **Hipótese de independência:** a troca coluna a coluna supõe features independentes e pode criar combinações irreais.
+* **Referências diferentes:** o TreeSHAP *path-dependent* usa outra referência (as folhas das árvores), o que explica o erro mediano de cerca de 0,10.
+* **Por que não usar a aditividade:** ela vale por construção e seria uma medida trivial.
+
+# 4. Estabilidade
+
+```{python}
+#| output: asis
+print(f"""
+| Medida (teste; validação entre parênteses) | Resultado |
+|:---|:---|
+| Spearman entre os \|φ\| original e perturbado (±2%, 30 perturbações por linha), mediana / percentil 5% | **{num(e['spearman_mediano'], 3)}** / {num(e['spearman_p05'], 3)} ({num(v['estabilidade']['spearman_mediano'], 3)}) |
+| Linhas com o top-1 estável em pelo menos 80% das perturbações | {e['linhas'] - e['linhas_top1_instavel']} de {e['linhas']} (IC 95%: {pct(ic_e[0])} a {pct(ic_e[1])}) |
+| Correlação entre a mudança da explicação e a mudança da previsão | {num(e['corr_l1_delta_phi_vs_delta_escore'])} |
+""")
+```
+
+**Procedimento:** perturbei só as 12 features contínuas e reimpus os domínios e as relações do dicionário (despesas entre 10% e 85% da receita, dívida ≤ 9×, pedido ≤ 4×). Inteiros e categorias ficaram fixos.
+
+* **Esperado:** mudanças que acompanham a previsão, ou trocas de posição entre contribuições empatadas.
+* **Problemático:** o ranking muda e a previsão fica parada.
+* **Repetição:** dá resultados idênticos, mas isso só prova determinismo.
+
+# 5. Tempo de Execução
+
+```{python}
+#| output: asis
+print(f"""
+| Medida (mediana de 3 repetições, 2 threads) | Resultado |
+|:---|:---|
+| Exato: preparação; explicação por caso; lote de 2.700 linhas | {num(t['por_tipo']['Regular']['preparacao_mediana_ms'], 0)} ms; **{num(t['por_tipo']['Regular']['explicacao_por_caso_mediana_ms'], 1)} ms**; {num(t['por_tipo']['Regular']['lote_mediana_s'])} s |
+| Modo aproximado: tempo por caso; top-1 igual ao exato | {num(t['por_tipo']['Approximate']['explicacao_por_caso_mediana_ms'], 1)} ms; {pct(ap['top1_igual'])} |
+""")
+```
+
+**Custo × qualidade.** O modo aproximado é cerca de 3× mais rápido, mas troca a feature mais importante em `{python} pct(1-ap['top1_igual'])` das linhas. Como o exato custa milissegundos, ele foi mantido. O custo dominante é a **avaliação**: cerca de 40 s para a fidelidade e 40 s para a estabilidade. O TreeSHAP não usa amostra de referência; a de 200 linhas do treino serve só ao teste de fidelidade. As medidas são de uma única máquina, com 12 CPUs lógicas.
+
+# 6. Crítica e Melhoria
+
+**Correlação.** O VIF no treino é de `{python} num(s['vif'][0]['vif'], 1)` para a receita e de `{python} num(s['vif'][1]['vif'], 1)` para as despesas fixas. Esse cálculo é um diagnóstico e não treina nenhum modelo. Ele confirma que receita, despesas, saldo e dívida andam juntos, e por isso o SHAP pode dividir ou deslocar o crédito entre eles. No caso baixo, o pedido (+) e a receita (−) devem ser lidos juntos.
+
+**Limitações:**
+
+1. **Dados sintéticos:** a explicação descreve este modelo, não o risco real.
+2. **Referência:** os números mudam com ela (folhas do treino; 200 linhas).
+3. **Independência:** o teste de remoção supõe features independentes.
+4. **Fidelidade × utilidade:** fidelidade alta não prova utilidade para um analista.
+5. **Estabilidade:** não foi testada em inteiros nem em categorias.
+6. **Tempo:** medido em uma única máquina.
+7. **Causalidade:** "o modelo usa o atraso" não quer dizer "o atraso causa a inadimplência".
+
+**Melhorias futuras:**
+
+1. **A primeira que eu investigaria:** SHAP intervencional com as features monetárias **agrupadas**, avaliado com perturbações que preservem as relações entre receita, dívida e saldo.
+2. Variar o tamanho da referência.
+3. Comparar com LIME ou KernelSHAP.
+4. Usar uma regressão logística como modelo interpretável de referência.
+5. Testar a utilidade das explicações com usuários.
+
+**Reprodução** (ambiente próprio em `solucao/`; o ambiente base não foi alterado): `uv sync --frozen --project solucao`, depois `uv run --frozen --project solucao python scripts/rodar_tudo.py --split teste`, ou o notebook `1_explicabilidade_credito.ipynb`. Referências completas e a declaração de uso de IA (Claude Code, sob orientação da autora) estão no notebook e no README.

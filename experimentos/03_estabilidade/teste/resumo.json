@@ -1,0 +1,36 @@
+{
+  "linhas": 303,
+  "comparacoes": 9090,
+  "spearman_mediano": 0.9947368421052631,
+  "spearman_p05": 0.9578947368421052,
+  "jaccard_top3_medio": 0.9790979097909791,
+  "top1_igual": 0.9696369636963696,
+  "l1_delta_phi_mediano": 0.04237913428252808,
+  "abs_delta_escore_mediano": 0.01732728230949354,
+  "corr_l1_delta_phi_vs_delta_escore": 0.8007932695893205,
+  "linhas_top1_instavel": 16,
+  "casos": {
+    "baixo": {
+      "spearman": 0.9982456140350877,
+      "jaccard": 1.0,
+      "top1": 1.0,
+      "l1": 0.028359370300037302,
+      "dscore": 0.014159340883384441
+    },
+    "intermediario": {
+      "spearman": 0.9894736842105263,
+      "jaccard": 1.0,
+      "top1": 1.0,
+      "l1": 0.048300056885814485,
+      "dscore": 0.01819547513787445
+    },
+    "alto": {
+      "spearman": 0.9614035087719298,
+      "jaccard": 1.0,
+      "top1": 1.0,
+      "l1": 0.10029603919143439,
+      "dscore": 0.04659553660334381
+    }
+  },
+  "segundos": 42.8816106999293
+}

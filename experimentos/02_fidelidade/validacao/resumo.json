@@ -1,0 +1,10 @@
+{
+  "linhas": 303,
+  "frac_top_maior_que_aleatorio": 0.8514851485148515,
+  "mediana_abs_efeito_top": 0.6285485147807556,
+  "mediana_abs_efeito_aleatorio": 0.2748762773753044,
+  "correlacao_soma_phi_vs_efeito": 0.9936150363945343,
+  "mediana_abs_erro_soma_phi_vs_efeito": 0.09431673029581744,
+  "mesmo_sinal": 0.9900990099009901,
+  "segundos": 100.19589450000785
+}
